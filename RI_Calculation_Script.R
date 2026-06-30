@@ -27,9 +27,10 @@ alkane_ri <- c(900, 1000, 1100, 1200, 1300, 1400, 1500, 1600, 1700, 1800, 1900,
 alkane_data <- data.frame(rtime = alkane_rt, rindex = alkane_ri)
 
 
-## Experimental Retention Index (RI) calculation
+
 ################################# MS-DIAL ######################################
-##Feature list deconvoluted with MS-DIAL
+## Experimental Retention Index (RI) calculation
+##Feature list deconvoluted with MS-DIAL (2 to 42 min dataset)
 msdial_rt2to42 <- read_excel("../P_aduncum_metabolomics/Data/MSDIAL_GCMS_feat_list_2-42min.xlsx", sheet = 2)
 ##RI calculation
 msdial_ri2to42 <- indexRtime(msdial_rt2to42$`Average Rt(min)`, alkane_data)
@@ -43,6 +44,21 @@ write_xlsx(msdial_rt2to42, "../P_aduncum_metabolomics/Result/MSDIAL_GCMS_feat_li
 
 
 
+
+
+
+
+## Experimental Retention Index (RI) calculation
+##Feature list deconvoluted with MS-DIAL (42 to 53 min dataset)
+msdial_rt42to53 <- read_excel("../P_aduncum_metabolomics/Data/MSDIAL_GCMS_feat_list_42-53min.xlsx", sheet = 2)
+##RI calculation
+msdial_ri42to53 <- indexRtime(msdial_rt42to53$`Average Rt(min)`, alkane_data)
+##Adding the RI to the MS-DIAL feature list
+msdial_rt42to53$RI_with_R <- msdial_ri42to53
+## Moving the RI column close to the RT column
+msdial_rt42to53 <- msdial_rt42to53[,c(1:2, 67, 3:66)]
+##Exporting the MS-DIAL feature list with RI
+write_xlsx(msdial_rt42to53, "../P_aduncum_metabolomics/Result/MSDIAL_GCMS_feat_list_42-53min_RI.xlsx")
 
 
 
